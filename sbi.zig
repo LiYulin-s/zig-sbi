@@ -100,7 +100,7 @@ pub const base = struct {
         _,
     };
 
-    pub const SpecVersion = packed struct(usize) {
+    pub const SpecVersion = bitpack struct(usize) {
         minor: u24,
         major: u7,
         _reserved: u1,
@@ -1147,7 +1147,7 @@ pub const pmu = struct {
         );
     }
 
-    pub const EventInfo = packed struct(u128) {
+    pub const EventInfo = bitpack struct(u128) {
         event_index: Event.Index,
 
         /// Reserved for the future purpose.
@@ -1179,7 +1179,7 @@ pub const pmu = struct {
         physical_address_high: usize,
     };
 
-    pub const EventInfoFlags = packed struct(usize) {
+    pub const EventInfoFlags = bitpack struct(usize) {
         _: usize = 0,
     };
 
@@ -1203,7 +1203,7 @@ pub const pmu = struct {
         }
     };
 
-    pub const SnapshotFlags = packed struct(usize) {
+    pub const SnapshotFlags = bitpack struct(usize) {
         _: usize = 0,
     };
 
@@ -1252,7 +1252,7 @@ pub const pmu = struct {
             firmware = 15,
         };
 
-        const Index = packed struct(u20) {
+        const Index = bitpack struct(u20) {
             code: u16,
             type: Type,
         };
@@ -1295,7 +1295,7 @@ pub const pmu = struct {
             ref_cpu_cycles = 10,
         };
 
-        pub const HardwareCache = packed struct(u16) {
+        pub const HardwareCache = bitpack struct(u16) {
             result_id: ResultId,
             op_id: OpId,
             cache_id: CacheId,
@@ -1513,7 +1513,7 @@ pub const pmu = struct {
         };
     };
 
-    pub const ConfigFlags = packed struct(usize) {
+    pub const ConfigFlags = bitpack struct(usize) {
         /// Skip the counter matching
         ///
         /// If `true` the SBI implementation will unconditionally select the first counter from the set of counters
@@ -1600,14 +1600,14 @@ pub const pmu = struct {
             };
         }
 
-        const Raw = packed struct(usize) {
+        const Raw = bitpack struct(usize) {
             init_value: bool,
             init_snapshot: bool,
             _: if (is_64) u62 else u30 = 0,
         };
     };
 
-    pub const StopFlags = packed struct(usize) {
+    pub const StopFlags = bitpack struct(usize) {
         /// Reset the counter to event mapping.
         reset: bool = false,
 
@@ -1642,7 +1642,7 @@ pub const pmu = struct {
             firmware = 1,
         };
 
-        const Raw = packed struct(usize) {
+        const Raw = bitpack struct(usize) {
             csr: u12,
             width: u6,
             _: if (is_64) u45 else u13,
@@ -2246,7 +2246,7 @@ pub const nested_acceleration = struct {
         }
     };
 
-    pub const SharedMemoryFlags = packed struct(usize) {
+    pub const SharedMemoryFlags = bitpack struct(usize) {
         _: usize = 0,
     };
 
@@ -2390,7 +2390,7 @@ pub const steal_time_accounting = struct {
         }
     };
 
-    pub const SharedMemoryFlags = packed struct(usize) {
+    pub const SharedMemoryFlags = bitpack struct(usize) {
         _: usize = 0,
     };
 
